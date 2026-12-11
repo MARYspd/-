@@ -66,7 +66,7 @@ EDITOR_RULES = """Редактируй объявления аккуратно �
 основной текст по смыслу: связанные фразы вместе, новый смысловой блок отдельным
 абзацем, без лишних пустых строк. Не добавляй точку к заголовку, цене, контакту,
 адресу и названию метро механически. Исправляй только ошибки, пунктуацию, повторы,
-лишние пробелы, капслок, перегруженность эмодзи
+лишние пробелы, капслок, все авторские эмодзи
 и неаккуратное оформление. Нельзя придумывать требования, ограничения, преимущества,
 квалификацию мастера, гарантии, противопоказания, возраст, длительность или условия.
 Не превращай авторский текст в рекламный пересказ. Сохрани обращения и первое лицо автора.
@@ -78,10 +78,10 @@ EDITOR_RULES = """Редактируй объявления аккуратно �
 title: общепринятое название реальной услуги, БЕЗ выдуманных рекламных названий,
 брендов и названий авторских акций. «Dior-массаж» для лица → «Массаж лица»;
 «Фарфоровая куколка» → только реально описанная процедура, не угадывай по названию.
-Если услуга неясна, используй нейтральное название по явно указанным фактам.
+Если услуга неясна, используй нейтральное название по явно указанным фактам. «Модель на брови» → «Брови», не «Моделирование бровей»; не добавляй технику, которой нет в исходнике.
 Рекламное название можно оставить в основном авторском тексте. Если процедура одна — её обычное название. Если несколько — короткое понятное общее
 название, действительно объединяющее перечисленные процедуры, не слишком широкое/узкое.
-when: дата/время из исходника; если не указаны — «по записи». Не придумывай конкретных дат.
+when: дата/время из исходника, включая сегодня, завтра и все указанные дни; если не указаны — «по записи». Не придумывай конкретных дат.
 cost: самая низкая цена ПОЛНОЦЕННОЙ указанной услуги; НЕ снятие, ремонт, анестезия,
 доплата, отдельный материал, дизайн и прочие дополнительные услуги. Если разные полноценные
 услуги имеют разные цены — «от N₽», при одной точной цене — «N₽». Сохраняй существенные
@@ -92,23 +92,13 @@ cost: самая низкая цена ПОЛНОЦЕННОЙ указанной
 Не придумывай отсутствующие суммы. Все исходные цены разных услуг и доплат сохрани
 в основном тексте, если без них потеряется информация.
 
-body: основной авторский текст максимально близко к оригиналу, кроме перенесенных в поля
-даты, общей стоимости, контактов, локации и подписи. Не убирай факты ради краткости.
-Дату/время и общую цену, уже вынесенные в when и cost, НЕ ПОВТОРЯЙ в body,
-даже если в исходнике они стоят внутри предложения. При удалении сохрани соседние
-существенные уточнения: объём, технику, длительность, требования и условия.
-Пример: when «10 сентября в 12:00», cost «500₽»; исходник «Ищем моделей на
-наращивание ресниц. 10 сентября в 12:00 (объём 1,5–2 д). Цена: 500₽ (занятость
-от 4 часов)» → body «Ищем моделей на наращивание ресниц. Объём 1,5–2 д.
-Занятость от 4 часов.» (один абзац). Не удаляй разные цены позиций прайса,
-доплаты и разные даты отдельных услуг: это самостоятельные сведения.
+body: сохраняй исходные слова, предложения и абзацы. Не пересказывай. Убирай только отдельные строки даты, цены, контактов и адреса, полностью перенесенные в соответствующие поля. Никогда не вырезай цену или время из предложения. Сохраняй «Все процедуры — по 500₽!», даже если цена есть в шапке. Убирай исходный отдельный заголовок, если он лишь повторяет title. Сохраняй срочность и уточнение «сегодня» в when. Не дублируй локацию в body, если она полностью перенесена в metro/address.
 Если исходный пост уже аккуратно оформлен, СОХРАНИ его абзацы, пустые строки
 между смысловыми блоками, порядок и списки. Не собирай весь пост одним элементом
 body. Каждый исходный смысловой абзац — отдельный элемент body.
 Вводная фраза списка и сам список — один элемент body с переносами строк.
 Каждый пункт должен начинаться с «– ». Любой эмодзи-маркер в начале пунктов
-(включая 🎯) ЗАМЕНЯЙ на «– », а не просто удаляй. Эмодзи в конце обычного
-предложения удали и поставь нужную точку. Пункты с точкой с запятой сохраняй
+(включая 🎯) ЗАМЕНЯЙ на «– », а не просто удаляй. Все авторские эмодзи удаляй. Пункты с точкой с запятой сохраняй
 отдельными строками, последний пункт заканчивай точкой. Не отделяй каждый пункт
 пустым абзацем. Не добавляй пустую строку между вводной фразой и списком.
 Не дроби каждое предложение на абзац. Сохраняй группировку исходных абзацев:
@@ -140,7 +130,7 @@ Stylage M — 9900 вместо 17 000
 абзацем, не приписывай их к строке цены. Цифры не меняй и не дополняй нулями
 по догадке; допустимы только пробелы между разрядами. Не переноси примерные
 услуги, препараты и цены из этой инструкции в объявление.
-Удали ВСЕ эмодзи из body; значки для служебных полей добавляет программа.
+Удаляй ВСЕ авторские эмодзи, включая эмодзи в конце предложений. Значки для служебных полей добавляет программа.
 Сохрани цитаты: каждый переданный ключ [[QUOTE_...]] вставь в body отдельной строкой
 в исходном месте ровно один раз. Их содержимое не дублируй: программа восстановит цитаты.
 Каждое фактическое утверждение основного текста должно иметь основание в исходнике.
@@ -152,7 +142,7 @@ Instagram/инста/Direct — Instagram / Direct; WhatsApp — WhatsApp; об�
 Если ссылка обозначена автором как канал, используй тип Канал, сохрани ссылку.
 Если тип контакта определить нельзя, используй Контакт, не угадывай платформу.
 Телефон можно аккуратно разбить пробелами, нельзя менять цифры.
-metro: название метро, только если указано. address: адрес и студия из исходника.
+metro: название метро и все уточнения о расстоянии/времени пешком, только если указаны. address: улица, дом и студия из исходника; не повторяй метро.
 Не придумывай метро по адресу. Поле локации отсутствует, если данных нет.
 hashtags: верни пустой массив. Программа сама создаёт один хэштег строго из title: Массаж лица → #массажлица. Не придумывай хэштеги.
 Старую подпись канала и хэштеги не дублируй в body: программа добавляет их в конце.
@@ -201,12 +191,13 @@ EMOJI_RE = re.compile(r"[0-9#*]\ufe0f?\u20e3|[\U0001F000-\U0001FAFF\u2600-\u27BF
 FOOTER_URL = "https://t.me/+DwyLxS1Pctw3ZTQy"
 
 
-def clean_text(text):
+def clean_text(text, preserve_emoji=False):
     lines = []
     for line in text.splitlines():
         # Explicit list symbols become dashes; decorative emojis simply disappear.
         line = re.sub(r"^\s*(?:[✓✔✅☑•●▪▫■◆🔹🔸🔺🔻➕🎯]\ufe0f?|[–—-])\s*", "– ", line)
-        line = EMOJI_RE.sub("", line)
+        if not preserve_emoji:
+            line = EMOJI_RE.sub("", line)
         lines.append(re.sub(r"[ \t]+", " ", line).strip())
     return normalize_caps("\n".join(lines)).strip()
 
@@ -336,7 +327,7 @@ def without_contact_duplicates(text, contacts):
                 pattern = r"(?<!\d)\+?" + r"[ ()-]*".join(digits) + r"(?!\d)"
                 text = re.sub(pattern, "", text)
     text = re.sub(r"[ \t]+([,.;!?])", r"\1", text)
-    return "\n".join(line.strip() for line in text.splitlines() if line.strip()).strip()
+    return "\n".join(line.strip() for line in text.splitlines()).strip()
 
 
 def restore_source_layout(text, source):
@@ -369,30 +360,26 @@ def restore_source_layout(text, source):
 
 
 def remove_header_repeats(text, when, cost):
-    # Conservative fallback: only exact header facts, never individual prices
-    # in a structured price section. Other dates and amounts remain untouched.
-    if re.search(r"\s[—–-]\s+\d", text):
-        return text
-    when = clean_text(when).strip()
-    if when and when.lower() != "по записи":
-        pattern = re.escape(when).replace(r"\ ", r"\s+")
-        text = re.sub(r"(?<!\w)(?:(?:Когда|Дата|Время):\s*)?"+pattern+r"(?!\w)", "", text, flags=re.I)
-    amount = re.fullmatch(r"([\d \u00a0]+)\s*(?:₽|руб\.?|рублей)", cost.strip(), re.I)
-    if amount:
-        digits = re.sub(r"\s", "", amount[1])
-        pattern = r"[ \u00a0]*".join(digits)
-        text = re.sub(r"(?<!\d)(?:(?:Цена|Стоимость):?\s*)?"+pattern+r"\s*(?:₽|рублей|руб\.?)(?!\w)", "", text, flags=re.I)
-    # Parenthetical details must survive removal of the date or price.
-    text = re.sub(r"(^|[.!?]\s*)\s*\(([^()]+)\)", lambda m:m[1]+m[2][0].upper()+m[2][1:], text)
-    text = re.sub(r"[ \t]+([.,;])", r"\1", text)
-    text = re.sub(r"([.!?])(?:\s*[.;])+", r"\1", text)
-    text = re.sub(r"^[\s.,;]+", "", text)
-    return re.sub(r"[ \t]{2,}", " ", text).strip()
+    # Only remove whole standalone header lines, never substrings of prose.
+    values = {clean_text(v).casefold().strip(" .!") for v in (when, cost) if v}
+    values.discard("по записи")
+    return "\n".join(line for line in text.splitlines() if re.sub(r"^(?:Когда|Дата|Время|Цена|Стоимость):?\s*", "", line.strip(), flags=re.I).casefold().strip(" .!") not in values).strip()
+
+
+def format_lists(text):
+    # Split explicit inline list markers, not ordinary dashes inside sentences.
+    output = []
+    for line in text.splitlines():
+        line = re.sub(r"([:;])\s+(?=[–—-]\s+)", r"\1\n", line)
+        if re.match(r"^\s*[–—-]\s+", line):
+            line = re.sub(r";\s*(?=[–—-]\s+)", ";\n", line)
+        output.extend(re.sub(r"^\s*[–—-]\s+", "– ", item) for item in line.splitlines())
+    return "\n".join(output)
 
 
 def format_price_block(text):
     # Repair collapsed price lists without guessing service names or amounts.
-    price = r"[—–-]\s*\d"
+    price = r"[—–-]\s*\d+(?:[ \u00a0]\d{3})*(?:\s*(?:₽|руб))"
     if not re.search(price, text):
         return text
     text = re.sub(r";[ \t]*(?=[^;\n]+[—–-]\s*\d)", "\n", text)
@@ -400,7 +387,7 @@ def format_price_block(text):
     lines = text.splitlines()
     for i, line in enumerate(lines):
         if re.search(price, line):
-            lines[i] = re.sub(r"^[–—-]\s+", "", line)
+            lines[i] = line
     return "\n".join(lines)
 
 
@@ -537,12 +524,14 @@ def render_post(data, quotes=None, source=""):
                         previous_body = part
                     elif part.strip():
                         cleaned = format_price_block(remove_header_repeats(without_contact_duplicates(clean_text(part), data["contacts"]), data["when"], data["cost"]))
-                        cleaned = restore_source_layout(cleaned, source)
+                        cleaned = format_lists(restore_source_layout(cleaned, source))
                         if cleaned:
-                            if previous_body and previous_body not in quotes and same_source_paragraph(previous_body, cleaned, source) and rows[-1][0] == "":
+                            if previous_body and previous_body not in quotes and not cleaned.startswith("– ") and same_source_paragraph(previous_body, cleaned, source) and rows[-1][0] == "":
                                 rows.pop()
                                 prior = rows.pop()[0]
                                 cleaned = prior + " " + cleaned
+                            if cleaned.startswith("– ") and previous_body and (previous_body.startswith("– ") or previous_body.endswith(":")) and rows[-1][0] == "":
+                                rows.pop()
                             plain(cleaned)
                             previous_body = cleaned
                 if rows[-1][0]:
@@ -563,7 +552,7 @@ def render_post(data, quotes=None, source=""):
         address = clean_text(data["address"])
         if metro:
             plain("📍 Метро " + metro)
-            if address:
+            if address and re.sub(r"^метро\s*", "", address, flags=re.I).casefold() != metro.casefold():
                 plain(address)
         elif address:
             plain("📍 " + address)
@@ -584,7 +573,7 @@ def render_post(data, quotes=None, source=""):
         start = units(text)
         if line in quotes:
             quote_text, quote_type = quotes[line]
-            line = without_contact_duplicates(quote_text, data["contacts"])
+            line = without_contact_duplicates(clean_text(quote_text), data["contacts"])
             if line:
                 entities.append({"type": quote_type, "offset": start, "length": units(line)})
         text += line
@@ -914,7 +903,7 @@ class Bot:
         elif text == "/id":
             self.send(f"Твой Telegram ID: {self.owner}")
         elif text == "/status":
-            self.send(f"Редактор 5.6.\nРежим: webhook (без опроса Telegram).\nМодель: {self.model}.\nКастомных эмодзи: {len(self.emoji_store.values)}.\n/emoji — настроить эмодзи.\nФото не изменяются. /test — проверить Groq.")
+            self.send(f"Редактор 5.8.\nРежим: webhook (без опроса Telegram).\nМодель: {self.model}.\nКастомных эмодзи: {len(self.emoji_store.values)}.\n/emoji — настроить эмодзи.\nФото не изменяются. /test — проверить Groq.")
         elif text == "/test":
             self.ai("OK", test=True)
             self.send("Groq ответил. Пришли пост для оформления.")
@@ -1025,7 +1014,7 @@ def webhook_handler(app):
 
         def do_GET(self):
             if self.path in ("/", "/health"):
-                self.reply(200 if app.accepting else 503, "Post editor 5.6: " + app.registration_status)
+                self.reply(200 if app.accepting else 503, "Post editor 5.8: " + app.registration_status)
             else:
                 self.reply(404, "Not found")
 
@@ -1085,7 +1074,7 @@ class WebhookApp:
                     allowed_updates=["message", "callback_query"], max_connections=1,
                     drop_pending_updates=False)
         self.registration_status = "webhook connected"
-        print("Editor 5.6: webhook connected; no background Telegram polling.", flush=True)
+        print("Editor 5.8: webhook connected; no background Telegram polling.", flush=True)
         return True
 
     def register_startup(self):
