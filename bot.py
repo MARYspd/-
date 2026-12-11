@@ -81,10 +81,10 @@ title: общепринятое название реальной услуги, 
 Если услуга неясна, используй нейтральное название по явно указанным фактам. «Модель на брови» → «Брови», не «Моделирование бровей»; не добавляй технику, которой нет в исходнике.
 Рекламное название можно оставить в основном авторском тексте. Если процедура одна — её обычное название. Если несколько — короткое понятное общее
 название, действительно объединяющее перечисленные процедуры, не слишком широкое/узкое.
-when: дата/время из исходника, включая сегодня, завтра и все указанные дни; если не указаны — «по записи». Не придумывай конкретных дат.
+when: краткая дата/время. Один слот: «сегодня в 14:30». Период: «в течение 5 дней», не «5 дней». Несколько дат: только даты в шапке, например «28, 29, 30 декабря» или «28–31 декабря, 1 января»; полный список дат и времени обязательно сохрани в body отдельными строками. Если дат нет — «по записи». Не придумывай дат.
 cost: самая низкая цена ПОЛНОЦЕННОЙ указанной услуги; НЕ снятие, ремонт, анестезия,
 доплата, отдельный материал, дизайн и прочие дополнительные услуги. Если разные полноценные
-услуги имеют разные цены — «от N₽», при одной точной цене — «N₽». Сохраняй существенные
+услуги имеют разные цены — «от N₽», при одной точной цене или одинаковых ценах всех услуг — «N₽», никогда не «от N₽». Если явно сказано за каждую услугу — «N₽ (за каждую услугу)». Явный диапазон сохраняй. Сохраняй существенные
 условия цены (например, «за расходники»), не называй услугу бесплатной при обязательной оплате.
 Если полноценная услуга действительно бесплатная — «бесплатно».
 Если цена полноценной услуги не указана — «уточнять в личных сообщениях».
@@ -92,7 +92,7 @@ cost: самая низкая цена ПОЛНОЦЕННОЙ указанной
 Не придумывай отсутствующие суммы. Все исходные цены разных услуг и доплат сохрани
 в основном тексте, если без них потеряется информация.
 
-body: сохраняй исходные слова, предложения и абзацы. Не пересказывай. Убирай только отдельные строки даты, цены, контактов и адреса, полностью перенесенные в соответствующие поля. Никогда не вырезай цену или время из предложения. Сохраняй «Все процедуры — по 500₽!», даже если цена есть в шапке. Убирай исходный отдельный заголовок, если он лишь повторяет title. Сохраняй срочность и уточнение «сегодня» в when. Не дублируй локацию в body, если она полностью перенесена в metro/address.
+body: сохраняй исходные слова, предложения и абзацы. Не пересказывай. Убирай только отдельные строки даты, цены, контактов и адреса, полностью перенесенные в соответствующие поля. Никогда не вырезай цену или время из предложения. Сохраняй «Все процедуры — по 500₽!», даже если цена есть в шапке. Убирай исходный отдельный заголовок, если он лишь повторяет title. Сохраняй срочность и уточнение «сегодня» в when. Переноси полные строки адреса и метро с уточнениями в metro/address, под контакты; в body их не оставляй. Не сокращай расстояние, время пешком, корпус, этаж. Не объединяй разные исходные абзацы. Не повторяй отдельный заголовок «Ищу моделей на ...», если он совпадает по смыслу с title.
 Если исходный пост уже аккуратно оформлен, СОХРАНИ его абзацы, пустые строки
 между смысловыми блоками, порядок и списки. Не собирай весь пост одним элементом
 body. Каждый исходный смысловой абзац — отдельный элемент body.
@@ -484,6 +484,61 @@ def recover_quote_tokens(data, quotes):
     return {**data, "body": [p.strip() for p in re.split(r"\n\s*\n",body) if p.strip()]}
 
 
+def prepare_layout(data, source):
+    data = dict(data)
+    data["body"] = list(data["body"])
+    def norm(v):
+        return " ".join(re.findall(r"[\w]+", clean_text(v).casefold()))
+    def metro_value(v):
+        return re.sub(r"^(?:адрес\s*:\s*)?(?:метро\s*:?|м\.)\s*", "", clean_text(v).strip(), flags=re.I)
+    metro = metro_value(data["metro"])
+    address = clean_text(data["address"])
+    moved = set()
+    for raw in source.splitlines():
+        line = clean_text(raw).strip()
+        if re.match(r"^(?:адрес\s*:\s*)?(?:метро\s+|м\.\s*)", line, re.I):
+            value = metro_value(line)
+            if not metro or norm(value).startswith(norm(metro)):
+                metro = value
+                moved.add(norm(line))
+        elif re.match(r"^(?:адрес\s*:|ул\.\s|улица\s|проспект\s|пер\.\s)", line, re.I):
+            value = re.sub(r"^адрес\s*:\s*", "", line, flags=re.I)
+            if not address or norm(address) in norm(value):
+                address = value
+                moved.add(norm(line))
+    if metro and address and norm(address) in norm(metro):
+        address = ""
+    data["metro"], data["address"] = metro, address
+    title = norm(data["title"])
+    body = []
+    for paragraph in data["body"]:
+        lines = []
+        for raw in paragraph.splitlines():
+            line = clean_text(raw).strip()
+            k = norm(line)
+            if k and (k in moved or k == norm(address) or k == norm("Метро " + metro) or (metro and norm(metro_value(line)) == norm(metro) and re.match(r"^(?:адрес|метро|м\.)", line, re.I))):
+                continue
+            if not body and not lines and (k == title or re.sub(r"^ищу модел(?:ей|ь) на ", "", k) == title):
+                continue
+            lines.append(raw)
+        if any(x.strip() for x in lines):
+            body.append("\n".join(lines).strip())
+    data["body"] = body
+    prices = re.findall(r"(?<!\d)(\d+(?:[ \u00a0]\d{3})*)\s*(?:₽|руб(?:лей|ля)?\b)", source, re.I)
+    amounts = {re.sub(r"\s", "", p) for p in prices}
+    cost = data["cost"].strip()
+    if len(amounts) == 1 and not re.search(r"\bот\s*\d", source, re.I):
+        n = next(iter(amounts))
+        if re.fullmatch(r"от\s*" + n + r"\s*₽", cost, re.I):
+            cost = n + "₽"
+        if re.fullmatch(n + r"\s*₽", cost) and re.search(r"за каждую услугу", source, re.I):
+            cost += " (за каждую услугу)"
+    data["cost"] = cost
+    if re.fullmatch(r"\d+\s+дн(?:ей|я)", data["when"].strip()) and re.search(r"(?:в течение|только)\s+(?:\d+|[а-яё]+)\s+дн", source, re.I):
+        data["when"] = "в течение " + data["when"].strip()
+    return data
+
+
 def render_post(data, quotes=None, source=""):
     quotes = quotes or {}
     if not isinstance(data, dict):
@@ -496,6 +551,7 @@ def render_post(data, quotes=None, source=""):
             raise ApiError("Groq", "invalid_format")
     if not isinstance(data.get("contacts"), list):
         raise ApiError("Groq", "invalid_format")
+    data = prepare_layout(data, source)
     title = clean_text(data["title"]).strip()
     if not title:
         raise ApiError("Groq", "invalid_format")
@@ -903,7 +959,7 @@ class Bot:
         elif text == "/id":
             self.send(f"Твой Telegram ID: {self.owner}")
         elif text == "/status":
-            self.send(f"Редактор 5.8.\nРежим: webhook (без опроса Telegram).\nМодель: {self.model}.\nКастомных эмодзи: {len(self.emoji_store.values)}.\n/emoji — настроить эмодзи.\nФото не изменяются. /test — проверить Groq.")
+            self.send(f"Редактор 5.9.\nРежим: webhook (без опроса Telegram).\nМодель: {self.model}.\nКастомных эмодзи: {len(self.emoji_store.values)}.\n/emoji — настроить эмодзи.\nФото не изменяются. /test — проверить Groq.")
         elif text == "/test":
             self.ai("OK", test=True)
             self.send("Groq ответил. Пришли пост для оформления.")
@@ -1014,7 +1070,7 @@ def webhook_handler(app):
 
         def do_GET(self):
             if self.path in ("/", "/health"):
-                self.reply(200 if app.accepting else 503, "Post editor 5.8: " + app.registration_status)
+                self.reply(200 if app.accepting else 503, "Post editor 5.9: " + app.registration_status)
             else:
                 self.reply(404, "Not found")
 
@@ -1074,7 +1130,7 @@ class WebhookApp:
                     allowed_updates=["message", "callback_query"], max_connections=1,
                     drop_pending_updates=False)
         self.registration_status = "webhook connected"
-        print("Editor 5.8: webhook connected; no background Telegram polling.", flush=True)
+        print("Editor 5.9: webhook connected; no background Telegram polling.", flush=True)
         return True
 
     def register_startup(self):
